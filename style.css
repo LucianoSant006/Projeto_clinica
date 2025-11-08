@@ -1,0 +1,907 @@
+
+/* WhatsApp Floating Button */
+#whatsappFloat{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    width: 56px;
+    height: 56px;
+    background-color: #25D366; /* cor padrão do WhatsApp */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+#whatsappFloat i {
+    font-size: 1.4rem;
+}
+#whatsappFloat:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+}
+
+/* Ajuste do botão de whatsapp no rodapé (pequeno espaçamento) */
+footer .btn-social a:last-child {
+    margin-left: 10px;
+}
+
+.saiba {
+    
+    width: 120px;
+    background-color: #e04e4e; /* Botão de enviar com a cor de destaque */
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    border-radius: 30px;
+    padding: 10px 0;
+    font-size: 18px;
+
+}
+
+/* ================================== */
+/*         GERAL & RESET            */
+/* ================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #0a0a0a; /* Fundo mais escuro para o tema da Conviver */
+    color: #f0f0f0;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.flex {
+    display: flex;
+}
+
+h2.titulo {
+    color: #f0f0f0;
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+h2.titulo span {
+    color: #e04e4e; /* Cor de destaque para o span do título */
+}
+
+
+/* ================================== */
+/*             HEADER              */
+/* ================================== */
+header {
+    padding: 20px 4%; /* Ajuste o padding para a logo */
+    background-color: #1a2a6b; /* Azul escuro da logo como fundo do header */
+}
+
+header > .interface {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .logo img {
+    height: 70px; /* Ajuste o tamanho da logo */
+    width: auto;
+}
+
+header a {
+    color: #f0f0f0;
+    text-decoration: none;
+    transition: .2s;
+}
+
+header a:hover {
+    color: #e04e4e; /* Cor de destaque ao passar o mouse nos links */
+    transform: scale(1.05);
+}
+
+header nav ul {
+    list-style-type: none;
+}
+
+header nav li {
+    display: inline-block;
+    padding: 0 25px; /* Ajuste o espaçamento dos itens do menu */
+}
+
+.btn-contato button {
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #e04e4e; /* Cor de destaque para o botão */
+    color: #fff;
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover, form .btn-enviar input:hover {
+    box-shadow: 0px 0px 10px #e04e4e; /* Sombra com a nova cor de destaque */
+    transform: scale(1.05);
+}
+
+
+/* ================================== */
+/*           TOPO DO SITE            */
+/* ================================== */
+section.top-site {
+    padding: 80px 4%;
+    background-image: linear-gradient(to right, #1a2a6b, #101d41); /* Degradê azul escuro */
+    color: #f0f0f0;
+}
+
+section.top-site .flex {
+    align-items: center;
+    justify-content: center;
+    gap: 90px;
+}
+
+.top-site h1 {
+    color: #fff;
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.top-site .txt-top-site h3 { /* Estilo para o Bem-vindo */
+    color: #e04e4e; /* Cor de destaque */
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.top-site .txt-top-site h1 span {
+    color: #f0f0f0; /* Trocado para branco para contraste com o fundo azul escuro */
+}
+
+.top-site .txt-top-site p {
+    color: #e0e0e0;
+    margin: 40px 0;
+}
+
+.img-top-site {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #e04e4e; /* Borda com a cor de destaque */
+    position: relative;
+    animation: flutuar 2s ease-in-out infinite alternate;
+}
+
+.img-top-site img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(20px);
+    }
+}
+
+
+/* ================================== */
+/*             SERVIÇOS             */
+/* (Estilos para a lista de scroll e modal) */
+/* ================================== */
+section#servicos { /* Removido background-color inline no HTML, definido aqui */
+    padding: 80px 4%;
+    background-color: #0a0a0a; /* Fundo da seção de serviços */
+}
+
+section#servicos .container .text-center h2 {
+    color: #f0f0f0;
+}
+section#servicos .container .text-center h2 span {
+    color: #e04e4e;
+}
+section#servicos .container .text-center p.lead {
+    color: #ccc;
+}
+
+
+.scrolling-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 1.5rem; /* Espaço para a barra de scroll não ficar colada */
+  -webkit-overflow-scrolling: touch; /* Melhora a experiência de scroll em dispositivos móveis */
+}
+
+/* Estilização da barra de scroll (funciona em navegadores WebKit/Blink) */
+.scrolling-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.scrolling-wrapper::-webkit-scrollbar-track {
+  background: #333; /* Fundo da barra de scroll */
+  border-radius: 10px;
+}
+.scrolling-wrapper::-webkit-scrollbar-thumb {
+  background-color: #555; /* Cor da alça da barra de scroll */
+  border-radius: 10px;
+}
+.scrolling-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #777;
+}
+
+.scroll-card {
+  flex: 0 0 auto; 
+  min-width: 220px;
+  max-width: 220px;
+  background-color: #1a1a1a; /* Fundo dos cards de serviço */
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  margin-right: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #f0f0f0;
+}
+
+.scroll-card:last-child {
+  margin-right: 0;
+}
+
+.scroll-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(224, 78, 78, 0.3); /* Sombra com a cor de destaque */
+  border-color: #e04e4e; /* Borda com a cor de destaque */
+}
+
+.scroll-card .icon-container {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  background-color: #333; /* Fundo do ícone */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-card .icon-container i {
+  font-size: 1.8rem;
+  color: #e04e4e; /* Cor do ícone */
+}
+
+.scroll-card h3 {
+  font-weight: 600;
+  color: #f0f0f0;
+  font-size: 1rem;
+}
+
+/* Estilo do conteúdo dentro do Modal (Pop-up) */
+.modal-content {
+    background-color: #1a1a1a; /* Fundo do modal */
+    color: #f0f0f0;
+    border: 1px solid #333;
+}
+.modal-header {
+    border-bottom: 1px solid #333;
+}
+.modal-title {
+    color: #f0f0f0;
+}
+.modal-body p {
+    color: #e0e0e0;
+}
+.btn-close {
+    filter: invert(1); /* Deixa o X do botão de fechar branco */
+}
+
+.icon-container-modal {
+    width: 80px;
+    height: 80px;
+    background-color: #333; /* Fundo do ícone no modal */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-container-modal i {
+    font-size: 2.5rem;
+    color: #e04e4e; /* Cor do ícone no modal */
+}
+
+.modal-footer {
+    border-top: 1px solid #333;
+}
+.modal-footer .btn-secondary {
+    background-color: #555;
+    border-color: #555;
+    color: #f0f0f0;
+}
+.modal-footer .btn-secondary:hover {
+    background-color: #e04e4e;
+    border-color: #e04e4e;
+    color: #fff;
+}
+
+
+/* ================================== */
+/*               SOBRE               */
+/* ================================== */
+section.sobre {
+    padding: 90px 4%;
+    background-color: #151515; /* Fundo para a seção Sobre */
+}
+
+section.sobre .flex {
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre .txt-sobre h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: #f0f0f0;
+}
+
+.sobre .txt-sobre h2 span {
+    color: #e04e4e;
+    display: block;
+}
+
+.sobre .txt-sobre p {
+    margin: 20px 0;
+    text-align: justify;
+    color: #e0e0e0;
+}
+
+
+.sobre .img-sobre img { /* Ajuste para a imagem da seção sobre */
+    width: 100%;
+    max-width: 500px; /* Limita o tamanho da imagem */
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-social a i { /* Estilizando os ícones sociais do footer */
+    font-size: 30px;
+    color: #e04e4e;
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+}
+
+.btn-social a i:hover {
+    transform: scale(1.2);
+    color: #f0f0f0;
+}
+
+
+/* ================================== */
+/*            PORTFÓLIO             */
+/* (Seção desabilitada ou a ser redefinida) */
+/* ================================== */
+section.portifolio {
+    display: none; /* Mantendo desabilitada como no seu HTML inicial */
+    /* padding: 80px 4%; */
+    /* box-shadow: 0 0 40px 10px #e04e4e3e; */
+    /* background-color: #0a0a0a; */
+}
+
+/* Os estilos .img-port e .overlay não serão aplicados se a seção estiver 'display: none' */
+
+
+/* ================================== */
+/*            FORMULÁRIO             */
+/* ================================== */
+section.formulario {
+    padding: 80px 4%;
+    background-color: #0a0a0a;
+}
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+form input, form textarea {
+    width: 100%;
+    background-color: #1a1a1a; /* Fundo dos inputs */
+    border: 1px solid #333;
+    outline: 0;
+    padding: 20px 15px;
+    border-radius: 15px;
+    color: #f0f0f0;
+    font-size: 18px;
+}
+
+form input::placeholder, form textarea::placeholder {
+    color: #888;
+}
+
+form textarea {
+    resize: none;
+    height: 160px;
+}
+
+form .btn-enviar {
+    margin-top: 20px;
+    text-align: center;
+}
+
+form .btn-enviar input {
+    width: 120px;
+    background-color: #e04e4e; /* Botão de enviar com a cor de destaque */
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    border-radius: 30px;
+    padding: 10px 0;
+    font-size: 18px;
+}
+
+
+/* ================================== */
+/*              RODAPÉ               */
+/* ================================== */
+footer {
+    padding: 40px 4%;
+    background-color: #1a2a6b; /* Fundo do rodapé com o azul escuro */
+    box-shadow: 0 0 40px 10px rgba(224, 78, 78, 0.2); /* Sombra com a cor de destaque */
+    color: #f0f0f0;
+}
+
+footer .flex {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.borda {
+    border-top: 2px solid #e04e4e; /* Borda com a cor de destaque */
+    padding: 30px 0;
+}
+
+footer .line-footer p i {
+    color: #e04e4e; /* Ícones do rodapé com a cor de destaque */
+    font-size: 22px;
+    margin-right: 5px;
+}
+
+footer .line-footer p a {
+    color: #f0f0f0;
+    text-decoration: none;
+}
+
+
+/* ================================== */
+/*           RESPONSIVIDADE          */
+/* ================================== */
+@media screen and (max-width: 1020px) {
+    /* --- GERAL --- */
+    .flex {
+        flex-direction: column;
+    }
+    
+    .top-site .flex {
+        flex-direction: column-reverse;
+    }
+
+    h2.titulo {
+        font-size: 34px;
+        margin-bottom: 40px;
+    }
+
+    /* --- CABEÇALHO --- */
+    .menu-desktop, .btn-contato {
+        display: none;
+    }
+    header .logo img {
+        height: 60px;
+    }
+
+
+    /* --- TOPO DO SITE --- */
+    section.top-site {
+        padding: 40px 8%;
+    }
+
+    .top-site .flex {
+        gap: 40px;
+    }
+    
+    .top-site h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .top-site .txt-top-site h3 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .top-site .txt-top-site p {
+        text-align: center;
+    }
+
+    .img-top-site {
+        width: 100%;
+        max-width: 250px; /* Reduz um pouco a imagem em mobile */
+        height: auto;
+        aspect-ratio: 1/1;
+    }
+
+    /* --- SOBRE --- */
+    section.sobre {
+        padding: 60px 8%;
+    }
+
+    .sobre .txt-sobre h2 {
+        font-size: 34px;
+        text-align: center;
+    }
+
+    .btn-social {
+        text-align: center;
+    }
+
+    .sobre .img-sobre img {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto; /* Centraliza a imagem */
+    }
+
+    /* --- PORTFÓLIO --- */
+    /* Já está display: none */
+
+    /* --- RODAPÉ --- */
+    footer .flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    footer .line-footer {
+        text-align: center;
+    }
+}
+
+/* ================================== */
+/* RESPONSIVIDADE            */
+/* ================================== */
+
+/* --- AJUSTES PARA TELAS MÉDIAS (TABLETS E GRANDES CELULARES) --- */
+@media screen and (max-width: 1020px) {
+    /* --- GERAL --- */
+    .flex {
+        flex-direction: column;
+    }
+
+    .top-site .flex {
+        flex-direction: column-reverse;
+    }
+    
+    .interface {
+        padding: 0 4%; /* Adiciona padding horizontal na interface para não ficar colado */
+    }
+
+    h2.titulo {
+        font-size: 34px;
+        margin-bottom: 40px;
+    }
+
+    /* --- CABEÇALHO --- */
+    .menu-desktop, .btn-contato {
+        display: none;
+    }
+    header .logo img {
+        height: 60px;
+    }
+
+
+    /* --- TOPO DO SITE --- */
+    section.top-site {
+        padding: 40px 8%;
+    }
+
+    .top-site .container {
+        padding: 0; /* Remove o padding do container se tiver */
+        flex-direction: column-reverse; /* Reverte a ordem para imagem aparecer depois do texto */
+    }
+    
+    .txt-top-site, .img-top-site {
+        width: 100%; /* Ocupa a largura total */
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .top-site .flex {
+        gap: 40px;
+    }
+    
+    .top-site h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .top-site .txt-top-site h3 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .top-site .txt-top-site p {
+        text-align: center;
+    }
+    
+    .top-site .txt-top-site a {
+        display: block; /* Para centralizar o botão Saiba Mais */
+        text-align: center;
+    }
+
+    .img-top-site {
+        max-width: 250px; /* Reduz um pouco a imagem em mobile */
+        height: 250px;
+        margin: 0 auto 30px auto; /* Centraliza a imagem */
+    }
+
+    /* --- SERVIÇOS --- */
+    section#servicos {
+        padding: 60px 4%;
+    }
+    
+    .scrolling-wrapper {
+        justify-content: flex-start; /* Alinha cards à esquerda */
+    }
+
+    /* --- SOBRE --- */
+    section.sobre {
+        padding: 60px 4%;
+    }
+    
+    .sobre .container {
+        flex-direction: column; /* Coloca os elementos em coluna */
+    }
+
+    .col-md-6 {
+        width: 100%;
+    }
+    
+    .ps-md-5 {
+        padding-left: 0 !important; /* Remove o padding da coluna de texto no mobile */
+        margin-top: 30px; /* Espaçamento entre imagem e texto */
+    }
+
+    .sobre .txt-sobre h2 {
+        font-size: 34px;
+        text-align: center;
+    }
+    
+    .sobre .txt-sobre p {
+        text-align: center;
+    }
+
+
+    .sobre .img-sobre img {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto; /* Centraliza a imagem */
+        display: block;
+    }
+    
+    /* --- FORMULÁRIO --- */
+    section.formulario {
+        padding: 60px 4%;
+    }
+
+    .formulario .mt-3 {
+        margin-top: 0 !important;
+        margin-bottom: 20px;
+    }
+
+    /* --- RODAPÉ --- */
+    footer {
+        padding: 30px 4%;
+    }
+    
+    footer .flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    footer .line-footer {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .logo-footer {
+        margin-bottom: 10px;
+    }
+    
+    footer .line-footer p a {
+        display: block; /* Quebra o email para nova linha */
+    }
+    
+    .btn-social {
+        margin-top: 10px;
+    }
+}
+
+/* --- AJUSTES PARA TELAS PEQUENAS (SMARTPHONES) --- */
+@media screen and (max-width: 600px) {
+    /* --- GERAL --- */
+    h2.titulo {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    
+    /* --- TOPO DO SITE --- */
+    section.top-site {
+        padding: 30px 6%;
+    }
+
+    .top-site h1 {
+        font-size: 26px;
+    }
+
+    .top-site .txt-top-site p {
+        margin: 20px 0;
+    }
+    
+    .saiba {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    /* --- SERVIÇOS --- */
+    section#servicos {
+        padding: 40px 6%;
+    }
+    
+    .scroll-card {
+        min-width: 180px; /* Reduz o tamanho do card em mobile */
+        max-width: 180px;
+        margin-right: 15px;
+    }
+
+    .scroll-card .icon-container {
+        width: 50px;
+        height: 50px;
+    }
+
+    .scroll-card .icon-container i {
+        font-size: 1.5rem;
+    }
+    
+    /* --- SOBRE --- */
+    section.sobre {
+        padding: 40px 6%;
+    }
+
+    .sobre .txt-sobre h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .sobre .txt-sobre p {
+        font-size: 15px;
+    }
+    
+    /* --- FORMULÁRIO --- */
+    section.formulario {
+        padding: 40px 6%;
+    }
+    
+    form input, form textarea {
+        padding: 15px 10px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+    form .btn-enviar input {
+        width: 100%;
+        max-width: 150px;
+        font-size: 16px;
+    }
+    
+    .btn-whatsapp {
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+    
+    /* --- RODAPÉ --- */
+    footer .line-footer p {
+        font-size: 14px;
+    }
+    
+    footer .line-footer p i {
+        font-size: 20px;
+    }
+    
+    /* Floating button */
+    #whatsappFloat{
+        right: 15px;
+        bottom: 15px;
+        width: 50px;
+        height: 50px;
+    }
+    #whatsappFloat i {
+        font-size: 1.2rem;
+    }
+}
+/* ================================== */
+/*             HAMBÚRGUER            */
+/* ================================== */
+
+/* Estilo para o botão que abre o menu mobile */
+.btn-hamburguer {
+    background-color: #e04e4e; /* Cor de destaque para o botão */
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-hamburguer:hover {
+    background-color: #c43b3b; /* Cor mais escura no hover */
+    box-shadow: 0px 0px 10px #e04e4e;
+}
+
+.btn-hamburguer i {
+    font-size: 1.5rem; /* Ajusta o tamanho do ícone */
+}
+
+/* Estilo para os botões do menu mobile (Offcanvas) */
+.offcanvas-body .btn-outline-light {
+    color: #f0f0f0;
+    border-color: #444; /* Borda cinza suave */
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.offcanvas-body .btn-outline-light:hover {
+    background-color: #e04e4e; /* Fundo de destaque no hover */
+    border-color: #e04e4e;
+    color: #fff;
+}
+
+/* Estilo para o botão "Agende uma Visita" no Offcanvas */
+.btn-success-custom {
+    background-color: #e04e4e;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 30px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-success-custom:hover {
+    background-color: #c43b3b;
+    box-shadow: 0px 0px 10px rgba(224, 78, 78, 0.5);
+}
+
+/* Ajuste a classe de responsividade existente no seu CSS para garantir que o menu desktop suma */
+@media screen and (max-width: 992px) { /* Ponto de quebra padrão do Bootstrap para 'lg' é 992px */
+    .menu-desktop, .btn-contato {
+        display: none !important; /* Força a ocultação em mobile */
+    }
+}

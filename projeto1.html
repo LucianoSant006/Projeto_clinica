@@ -1,0 +1,310 @@
+<section id="servicos">
+    <div class="servicos-container">
+        <div class="servicos-cabecalho">
+            <h2 class="titulo">Nossos <span>Serviços</span></h2>
+            <p class="servicos-subtitulo">Clique em um serviço para saber mais detalhes.</p>
+        </div>
+
+        <div class="scrolling-wrapper">
+            
+            <div class="scroll-card" data-modal-target="serviceModal" 
+                data-icon="bi-heart-pulse" 
+                data-title="Cuidado Médico 24h" 
+                data-description="Nossa equipe multidisciplinar conta com médicos geriatras, enfermeiros e cuidadores especializados, disponíveis 24 horas por dia, 7 dias por semana, para garantir a segurança e o atendimento imediato a qualquer necessidade.">
+                <div class="icon-container"><i class="bi bi-heart-pulse"></i></div>
+                <h3 class="card-titulo">Cuidado Médico 24h</h3>
+            </div>
+
+            <div class="scroll-card" data-modal-target="serviceModal"
+                data-icon="bi-people" 
+                data-title="Atividades Recreativas" 
+                data-description="Promovemos um envelhecimento ativo e feliz com uma agenda completa de atividades, incluindo musicoterapia, artesanato, jogos de tabuleiro, sessões de cinema e exercícios físicos leves adaptados para cada residente.">
+                <div class="icon-container"><i class="bi bi-people"></i></div>
+                <h3 class="card-titulo">Atividades Recreativas</h3>
+            </div>
+
+            <div class="scroll-card" data-modal-target="serviceModal"
+                data-icon="bi-house-heart" 
+                data-title="Hospedagem Confortável" 
+                data-description="Oferecemos suítes individuais ou duplas, todas adaptadas para garantir acessibilidade e segurança. Os ambientes são climatizados, aconchegantes e projetados para que nossos residentes se sintam verdadeiramente em casa.">
+                <div class="icon-container"><i class="bi bi-house-heart"></i></div>
+                <h3 class="card-titulo">Hospedagem Confortável</h3>
+            </div>
+            
+            <div class="scroll-card" data-modal-target="serviceModal"
+                data-icon="bi-bandaid" 
+                data-title="Fisioterapia e Reabilitação" 
+                data-description="Contamos com fisioterapeutas dedicados que realizam sessões individuais ou em grupo para manter a mobilidade, fortalecer a musculatura, prevenir quedas e auxiliar na recuperação de lesões ou cirurgias.">
+                <div class="icon-container"><i class="bi bi-bandaid"></i></div>
+                <h3 class="card-titulo">Fisioterapia e Reabilitação</h3>
+            </div>
+
+            <div class="scroll-card" data-modal-target="serviceModal"
+                data-icon="bi-chat-left-heart" 
+                data-title="Apoio Psicológico" 
+                data-description="A saúde mental é nossa prioridade. Oferecemos suporte emocional contínuo para residentes e suas famílias, ajudando na adaptação, lidando com sentimentos de solidão e promovendo o bem-estar psicológico.">
+                <div class="icon-container"><i class="bi bi-chat-left-heart"></i></div>
+                <h3 class="card-titulo">Apoio Psicológico</h3>
+            </div>
+
+            <div class="scroll-card" data-modal-target="serviceModal"
+                data-icon="bi-card-checklist" 
+                data-title="Nutrição Especializada" 
+                data-description="Nossos cardápios são elaborados por nutricionistas e preparados com carinho em nossa cozinha. As refeições são balanceadas, saborosas e personalizadas para atender às necessidades dietéticas específicas de cada idoso.">
+                <div class="icon-container"><i class="bi bi-card-checklist"></i></div>
+                <h3 class="card-titulo">Nutrição Especializada</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="serviceModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Título do Serviço</h5>
+                <button type="button" class="close-button" data-close-modal>&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="icon-container-modal">
+                    <i id="modalIcon" class="bi"></i>
+                </div>
+                <p id="modalDescription" class="modal-description">A descrição do serviço aparecerá aqui.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-fechar" data-close-modal>Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+<style>
+
+    /* Variáveis de Cores (usadas no seu tema) */
+:root {
+    --cor-principal: #28a745; 
+    --cor-destaque: #1e7e34;
+    --cor-fundo-claro: #ffffff;
+    --cor-fundo-secundario: #f8f9fa;
+    --cor-texto-escuro: #343a40;
+    --cor-texto-claro: #ffffff;
+}
+
+/* ================================== */
+/* SEÇÃO DE SERVIÇOS (Sem Bootstrap)  */
+/* ================================== */
+
+#servicos {
+    padding: 80px 0;
+    background-color: var(--cor-fundo-secundario);
+}
+
+.servicos-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.servicos-cabecalho {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Usamos a classe 'titulo' que você já tinha no CSS anterior */
+.titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 15px;
+}
+
+.titulo span {
+    color: var(--cor-principal);
+}
+
+.servicos-subtitulo {
+    font-size: 1.15rem;
+    color: #6c757d;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- Wrapper de Rolagem Horizontal --- */
+.scrolling-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto; /* Habilita a rolagem horizontal */
+    -webkit-overflow-scrolling: touch; 
+    padding: 10px 0 20px 0; /* Espaço para rolagem/sombra */
+    gap: 25px; /* Espaço entre os cards */
+}
+
+/* Estilo do Card individual */
+.scroll-card {
+    flex: 0 0 auto; /* Não cresce nem encolhe */
+    width: 280px; 
+    min-height: 200px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    background-color: var(--cor-fundo-claro);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.scroll-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--cor-principal); 
+}
+
+.icon-container {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--cor-texto-claro); 
+    background-color: var(--cor-principal); 
+}
+
+.card-titulo {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 15px;
+    color: var(--cor-texto-escuro);
+}
+
+/* --- Scrollbar Styling (para Webkit browsers) --- */
+.scrolling-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scrolling-wrapper::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.scrolling-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+
+/* ================================== */
+/* MODAL (Sem Bootstrap)              */
+/* ================================== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo escuro */
+    display: none; /* Escondido por padrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal.open {
+    display: flex; /* Exibe quando a classe 'open' é adicionada via JS */
+}
+
+.modal-dialog {
+    background-color: var(--cor-fundo-claro);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: fadeInScale 0.3s ease-out; /* Animação para entrada */
+}
+
+.modal-content {
+    /* Estrutura interna */
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-principal);
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #6c757d;
+}
+
+.modal-body {
+    padding: 30px;
+    text-align: center;
+}
+
+.icon-container-modal {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--cor-texto-claro);
+    background-color: var(--cor-principal);
+}
+
+.modal-description {
+    color: var(--cor-texto-escuro);
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.btn-fechar {
+    padding: 10px 20px;
+    border: 1px solid #6c757d;
+    background-color: #6c757d;
+    color: var(--cor-texto-claro);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-fechar:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
