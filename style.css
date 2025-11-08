@@ -1,4 +1,3 @@
-
 /* WhatsApp Floating Button */
 #whatsappFloat{
     position: fixed;
@@ -25,15 +24,74 @@
     box-shadow: 0 10px 24px rgba(0,0,0,0.28);
 }
 
+/* ================================== */
+/* GALERIA DE ATIVIDADES (Carrossel) */
+/* ================================== */
+section#galeria {
+    padding: 80px 4%;
+    background-color: #f8f9fa; /* Fundo claro da seção */
+}
+
+#carouselGaleria .carousel-inner {
+    border-radius: 15px; /* Arredonda as bordas do carrossel */
+    overflow: hidden; /* Garante que as imagens não passem da borda */
+    border: 3px solid #007BFF; /* Borda com a cor de destaque AZUL */
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3); /* Sombra de destaque AZUL */
+}
+
+/* Define uma altura fixa para as imagens do carrossel */
+#carouselGaleria .carousel-item {
+    height: 880px; /* Altura ajustada para telas maiores */
+}
+
+#carouselGaleria .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem cobrir o espaço sem distorcer */
+    object-position: center; /* Centraliza a imagem */
+}
+
+/* Adiciona um fundo escuro às legendas para melhor legibilidade */
+#carouselGaleria .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    padding: 10px 15px;
+    bottom: 1.5rem; /* Ajusta a posição da legenda */
+}
+
+/* Ajustes de responsividade para o carrossel */
+@media screen and (max-width: 768px) {
+    #carouselGaleria .carousel-item {
+        height: 400px; /* Altura menor para tablets */
+    }
+
+    #carouselGaleria .carousel-caption h5 {
+        font-size: 1.1rem;
+    }
+    #carouselGaleria .carousel-caption p {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    section#galeria {
+        padding: 60px 4%;
+    }
+    
+    #carouselGaleria .carousel-item {
+        height: 250px; /* Altura menor para celulares */
+    }
+}
+
+
 /* Ajuste do botão de whatsapp no rodapé (pequeno espaçamento) */
 footer .btn-social a:last-child {
     margin-left: 10px;
 }
 
 .saiba {
-    
     width: 120px;
-    background-color: #e04e4e; /* Botão de enviar com a cor de destaque */
+    background-color: #007BFF; /* Botão de saiba mais AZUL */
     color: #fff;
     font-weight: 700;
     cursor: pointer;
@@ -41,11 +99,10 @@ footer .btn-social a:last-child {
     border-radius: 30px;
     padding: 10px 0;
     font-size: 18px;
-
 }
 
 /* ================================== */
-/*         GERAL & RESET            */
+/* GERAL & RESET */
 /* ================================== */
 * {
     margin: 0;
@@ -55,8 +112,8 @@ footer .btn-social a:last-child {
 }
 
 body {
-    background-color: #0a0a0a; /* Fundo mais escuro para o tema da Conviver */
-    color: #f0f0f0;
+    background-color: #f8f9fa; /* FUNDO CLARO (CINZA BEM SUAVE) */
+    color: #212529; /* TEXTO ESCURO */
 }
 
 .interface {
@@ -69,23 +126,23 @@ body {
 }
 
 h2.titulo {
-    color: #f0f0f0;
+    color: #212529; /* TEXTO ESCURO */
     font-size: 38px;
     text-align: center;
     margin-bottom: 60px;
 }
 
 h2.titulo span {
-    color: #e04e4e; /* Cor de destaque para o span do título */
+    color: #007BFF; /* Cor de destaque AZUL para o span do título */
 }
 
 
 /* ================================== */
-/*             HEADER              */
+/* HEADER */
 /* ================================== */
 header {
     padding: 20px 4%; /* Ajuste o padding para a logo */
-    background-color: #1a2a6b; /* Azul escuro da logo como fundo do header */
+    background-color: #1a2a6b; /* Azul escuro da logo como fundo do header (MANTIDO) */
 }
 
 header > .interface {
@@ -100,13 +157,13 @@ header .logo img {
 }
 
 header a {
-    color: #f0f0f0;
+    color: #f0f0f0; /* Texto claro no header (MANTIDO) */
     text-decoration: none;
     transition: .2s;
 }
 
 header a:hover {
-    color: #e04e4e; /* Cor de destaque ao passar o mouse nos links */
+    color: #007BFF; /* Cor de destaque AZUL ao passar o mouse nos links */
     transform: scale(1.05);
 }
 
@@ -123,7 +180,7 @@ header nav li {
     padding: 10px 30px;
     font-size: 16px;
     font-weight: 600;
-    background-color: #e04e4e; /* Cor de destaque para o botão */
+    background-color: #007BFF; /* Cor de destaque AZUL para o botão */
     color: #fff;
     border: 0;
     border-radius: 30px;
@@ -132,18 +189,18 @@ header nav li {
 }
 
 button:hover, form .btn-enviar input:hover {
-    box-shadow: 0px 0px 10px #e04e4e; /* Sombra com a nova cor de destaque */
+    box-shadow: 0px 0px 10px #007BFF; /* Sombra com a nova cor de destaque AZUL */
     transform: scale(1.05);
 }
 
 
 /* ================================== */
-/*           TOPO DO SITE            */
+/* TOPO DO SITE */
 /* ================================== */
 section.top-site {
     padding: 80px 4%;
-    background-image: linear-gradient(to right, #1a2a6b, #101d41); /* Degradê azul escuro */
-    color: #f0f0f0;
+    background-image: linear-gradient(to right, #1a2a6b, #101d41); /* Degradê azul escuro (MANTIDO) */
+    color: #f0f0f0; /* Texto claro (MANTIDO) */
 }
 
 section.top-site .flex {
@@ -159,7 +216,7 @@ section.top-site .flex {
 }
 
 .top-site .txt-top-site h3 { /* Estilo para o Bem-vindo */
-    color: #e04e4e; /* Cor de destaque */
+    color: #007BFF; /* Cor de destaque AZUL */
     font-size: 24px;
     margin-bottom: 10px;
 }
@@ -178,7 +235,7 @@ section.top-site .flex {
     height: 300px;
     border-radius: 50%;
     overflow: hidden;
-    border: 5px solid #e04e4e; /* Borda com a cor de destaque */
+    border: 5px solid #007BFF; /* Borda com a cor de destaque AZUL */
     position: relative;
     animation: flutuar 2s ease-in-out infinite alternate;
 }
@@ -200,22 +257,22 @@ section.top-site .flex {
 
 
 /* ================================== */
-/*             SERVIÇOS             */
+/* SERVIÇOS */
 /* (Estilos para a lista de scroll e modal) */
 /* ================================== */
 section#servicos { /* Removido background-color inline no HTML, definido aqui */
     padding: 80px 4%;
-    background-color: #0a0a0a; /* Fundo da seção de serviços */
+    background-color: #ffffff; /* FUNDO BRANCO */
 }
 
 section#servicos .container .text-center h2 {
-    color: #f0f0f0;
+    color: #212529; /* TEXTO ESCURO */
 }
 section#servicos .container .text-center h2 span {
-    color: #e04e4e;
+    color: #007BFF; /* Destaque AZUL */
 }
 section#servicos .container .text-center p.lead {
-    color: #ccc;
+    color: #6c757d; /* TEXTO CINZA ESCURO */
 }
 
 
@@ -232,31 +289,31 @@ section#servicos .container .text-center p.lead {
   height: 8px;
 }
 .scrolling-wrapper::-webkit-scrollbar-track {
-  background: #333; /* Fundo da barra de scroll */
+  background: #e9ecef; /* Fundo claro da barra de scroll */
   border-radius: 10px;
 }
 .scrolling-wrapper::-webkit-scrollbar-thumb {
-  background-color: #555; /* Cor da alça da barra de scroll */
+  background-color: #ced4da; /* Cor da alça da barra de scroll */
   border-radius: 10px;
 }
 .scrolling-wrapper::-webkit-scrollbar-thumb:hover {
-  background-color: #777;
+  background-color: #adb5bd;
 }
 
 .scroll-card {
   flex: 0 0 auto; 
   min-width: 220px;
   max-width: 220px;
-  background-color: #1a1a1a; /* Fundo dos cards de serviço */
-  border: 1px solid #333;
+  background-color: #ffffff; /* FUNDO BRANCO */
+  border: 1px solid #dee2e6; /* Borda cinza clara */
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra suave */
   padding: 20px;
   margin-right: 20px;
   text-align: center;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  color: #f0f0f0;
+  color: #212529; /* TEXTO ESCURO */
 }
 
 .scroll-card:last-child {
@@ -265,15 +322,15 @@ section#servicos .container .text-center p.lead {
 
 .scroll-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 8px 25px rgba(224, 78, 78, 0.3); /* Sombra com a cor de destaque */
-  border-color: #e04e4e; /* Borda com a cor de destaque */
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3); /* Sombra com a cor de destaque AZUL */
+  border-color: #007BFF; /* Borda com a cor de destaque AZUL */
 }
 
 .scroll-card .icon-container {
   width: 60px;
   height: 60px;
   margin: 0 auto;
-  background-color: #333; /* Fundo do ícone */
+  background-color: #e9ecef; /* Fundo do ícone (cinza claro) */
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -282,38 +339,38 @@ section#servicos .container .text-center p.lead {
 
 .scroll-card .icon-container i {
   font-size: 1.8rem;
-  color: #e04e4e; /* Cor do ícone */
+  color: #007BFF; /* Cor do ícone AZUL */
 }
 
 .scroll-card h3 {
   font-weight: 600;
-  color: #f0f0f0;
+  color: #212529; /* TEXTO ESCURO */
   font-size: 1rem;
 }
 
 /* Estilo do conteúdo dentro do Modal (Pop-up) */
 .modal-content {
-    background-color: #1a1a1a; /* Fundo do modal */
-    color: #f0f0f0;
-    border: 1px solid #333;
+    background-color: #ffffff; /* FUNDO BRANCO */
+    color: #212529; /* TEXTO ESCURO */
+    border: 1px solid #dee2e6;
 }
 .modal-header {
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid #dee2e6; /* Borda cinza clara */
 }
 .modal-title {
-    color: #f0f0f0;
+    color: #212529; /* TEXTO ESCURO */
 }
 .modal-body p {
-    color: #e0e0e0;
+    color: #6c757d; /* Texto cinza */
 }
 .btn-close {
-    filter: invert(1); /* Deixa o X do botão de fechar branco */
+    filter: none; /* Remove o filtro 'invert(1)' */
 }
 
 .icon-container-modal {
     width: 80px;
     height: 80px;
-    background-color: #333; /* Fundo do ícone no modal */
+    background-color: #e9ecef; /* Fundo do ícone (cinza claro) */
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -322,30 +379,30 @@ section#servicos .container .text-center p.lead {
 
 .icon-container-modal i {
     font-size: 2.5rem;
-    color: #e04e4e; /* Cor do ícone no modal */
+    color: #007BFF; /* Cor do ícone no modal AZUL */
 }
 
 .modal-footer {
-    border-top: 1px solid #333;
+    border-top: 1px solid #dee2e6; /* Borda cinza clara */
 }
 .modal-footer .btn-secondary {
-    background-color: #555;
-    border-color: #555;
+    background-color: #6c757d;
+    border-color: #6c757d;
     color: #f0f0f0;
 }
 .modal-footer .btn-secondary:hover {
-    background-color: #e04e4e;
-    border-color: #e04e4e;
+    background-color: #007BFF; /* Destaque AZUL no hover */
+    border-color: #007BFF;
     color: #fff;
 }
 
 
 /* ================================== */
-/*               SOBRE               */
+/* SOBRE */
 /* ================================== */
 section.sobre {
     padding: 90px 4%;
-    background-color: #151515; /* Fundo para a seção Sobre */
+    background-color: #ffffff; /* FUNDO BRANCO */
 }
 
 section.sobre .flex {
@@ -357,18 +414,18 @@ section.sobre .flex {
     font-size: 40px;
     line-height: 1.2;
     margin-bottom: 30px;
-    color: #f0f0f0;
+    color: #212529; /* TEXTO ESCURO */
 }
 
 .sobre .txt-sobre h2 span {
-    color: #e04e4e;
+    color: #007BFF; /* Destaque AZUL */
     display: block;
 }
 
 .sobre .txt-sobre p {
     margin: 20px 0;
     text-align: justify;
-    color: #e0e0e0;
+    color: #495057; /* TEXTO ESCURO (pouco mais suave) */
 }
 
 
@@ -377,42 +434,28 @@ section.sobre .flex {
     max-width: 500px; /* Limita o tamanho da imagem */
     height: auto;
     border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
 }
 
 .btn-social a i { /* Estilizando os ícones sociais do footer */
     font-size: 30px;
-    color: #e04e4e;
+    color: #007BFF; /* Ícones sociais AZUL */
     margin: 0 10px;
     transition: transform 0.3s ease;
 }
 
 .btn-social a i:hover {
     transform: scale(1.2);
-    color: #f0f0f0;
+    color: #0056b3; /* Azul mais escuro no hover */
 }
 
 
 /* ================================== */
-/*            PORTFÓLIO             */
-/* (Seção desabilitada ou a ser redefinida) */
-/* ================================== */
-section.portifolio {
-    display: none; /* Mantendo desabilitada como no seu HTML inicial */
-    /* padding: 80px 4%; */
-    /* box-shadow: 0 0 40px 10px #e04e4e3e; */
-    /* background-color: #0a0a0a; */
-}
-
-/* Os estilos .img-port e .overlay não serão aplicados se a seção estiver 'display: none' */
-
-
-/* ================================== */
-/*            FORMULÁRIO             */
+/* FORMULÁRIO */
 /* ================================== */
 section.formulario {
     padding: 80px 4%;
-    background-color: #0a0a0a;
+    background-color: #ffffff; /* FUNDO BRANCO */
 }
 
 form {
@@ -425,17 +468,17 @@ form {
 
 form input, form textarea {
     width: 100%;
-    background-color: #1a1a1a; /* Fundo dos inputs */
-    border: 1px solid #333;
+    background-color: #ffffff; /* FUNDO BRANCO */
+    border: 1px solid #ced4da; /* Borda cinza */
     outline: 0;
     padding: 20px 15px;
     border-radius: 15px;
-    color: #f0f0f0;
+    color: #212529; /* TEXTO ESCURO (para o que é digitado) */
     font-size: 18px;
 }
 
 form input::placeholder, form textarea::placeholder {
-    color: #888;
+    color: #6c757d; /* Cor do placeholder */
 }
 
 form textarea {
@@ -450,7 +493,7 @@ form .btn-enviar {
 
 form .btn-enviar input {
     width: 120px;
-    background-color: #e04e4e; /* Botão de enviar com a cor de destaque */
+    background-color: #007BFF; /* Botão de enviar com a cor de destaque AZUL */
     color: #fff;
     font-weight: 700;
     cursor: pointer;
@@ -462,13 +505,13 @@ form .btn-enviar input {
 
 
 /* ================================== */
-/*              RODAPÉ               */
+/* RODAPÉ */
 /* ================================== */
 footer {
     padding: 40px 4%;
-    background-color: #1a2a6b; /* Fundo do rodapé com o azul escuro */
-    box-shadow: 0 0 40px 10px rgba(224, 78, 78, 0.2); /* Sombra com a cor de destaque */
-    color: #f0f0f0;
+    background-color: #1a2a6b; /* Fundo do rodapé com o azul escuro (MANTIDO) */
+    box-shadow: 0 0 40px 10px rgba(0, 123, 255, 0.2); /* Sombra com a cor de destaque AZUL */
+    color: #f0f0f0; /* Texto claro (MANTIDO) */
 }
 
 footer .flex {
@@ -477,12 +520,12 @@ footer .flex {
 }
 
 .borda {
-    border-top: 2px solid #e04e4e; /* Borda com a cor de destaque */
+    border-top: 2px solid #007BFF; /* Borda com a cor de destaque AZUL */
     padding: 30px 0;
 }
 
 footer .line-footer p i {
-    color: #e04e4e; /* Ícones do rodapé com a cor de destaque */
+    color: #007BFF; /* Ícones do rodapé com a cor de destaque AZUL */
     font-size: 22px;
     margin-right: 5px;
 }
@@ -494,7 +537,7 @@ footer .line-footer p a {
 
 
 /* ================================== */
-/*           RESPONSIVIDADE          */
+/* RESPONSIVIDADE */
 /* ================================== */
 @media screen and (max-width: 1020px) {
     /* --- GERAL --- */
@@ -570,9 +613,6 @@ footer .line-footer p a {
         margin: 0 auto; /* Centraliza a imagem */
     }
 
-    /* --- PORTFÓLIO --- */
-    /* Já está display: none */
-
     /* --- RODAPÉ --- */
     footer .flex {
         flex-direction: column;
@@ -585,43 +625,17 @@ footer .line-footer p a {
 }
 
 /* ================================== */
-/* RESPONSIVIDADE            */
+/* RESPONSIVIDADE (Ajustes finos) */
 /* ================================== */
 
 /* --- AJUSTES PARA TELAS MÉDIAS (TABLETS E GRANDES CELULARES) --- */
-@media screen and (max-width: 1020px) {
-    /* --- GERAL --- */
-    .flex {
-        flex-direction: column;
-    }
-
-    .top-site .flex {
-        flex-direction: column-reverse;
-    }
+@media screen and (max-width: 1020px) { /* Este seletor estava duplicado, unindo regras */
     
     .interface {
         padding: 0 4%; /* Adiciona padding horizontal na interface para não ficar colado */
     }
 
-    h2.titulo {
-        font-size: 34px;
-        margin-bottom: 40px;
-    }
-
-    /* --- CABEÇALHO --- */
-    .menu-desktop, .btn-contato {
-        display: none;
-    }
-    header .logo img {
-        height: 60px;
-    }
-
-
     /* --- TOPO DO SITE --- */
-    section.top-site {
-        padding: 40px 8%;
-    }
-
     .top-site .container {
         padding: 0; /* Remove o padding do container se tiver */
         flex-direction: column-reverse; /* Reverte a ordem para imagem aparecer depois do texto */
@@ -632,24 +646,6 @@ footer .line-footer p a {
         max-width: 100%;
         margin: 0;
         padding: 0;
-    }
-
-    .top-site .flex {
-        gap: 40px;
-    }
-    
-    .top-site h1 {
-        font-size: 30px;
-        text-align: center;
-    }
-
-    .top-site .txt-top-site h3 {
-        font-size: 20px;
-        text-align: center;
-    }
-
-    .top-site .txt-top-site p {
-        text-align: center;
     }
     
     .top-site .txt-top-site a {
@@ -689,21 +685,12 @@ footer .line-footer p a {
         padding-left: 0 !important; /* Remove o padding da coluna de texto no mobile */
         margin-top: 30px; /* Espaçamento entre imagem e texto */
     }
-
-    .sobre .txt-sobre h2 {
-        font-size: 34px;
-        text-align: center;
-    }
     
     .sobre .txt-sobre p {
         text-align: center;
     }
 
-
     .sobre .img-sobre img {
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto; /* Centraliza a imagem */
         display: block;
     }
     
@@ -722,13 +709,7 @@ footer .line-footer p a {
         padding: 30px 4%;
     }
     
-    footer .flex {
-        flex-direction: column;
-        gap: 20px;
-    }
-    
     footer .line-footer {
-        text-align: center;
         width: 100%;
     }
     
@@ -822,11 +803,6 @@ footer .line-footer p a {
         font-size: 16px;
     }
     
-    .btn-whatsapp {
-        font-size: 16px;
-        padding: 10px 15px;
-    }
-    
     /* --- RODAPÉ --- */
     footer .line-footer p {
         font-size: 14px;
@@ -848,12 +824,12 @@ footer .line-footer p a {
     }
 }
 /* ================================== */
-/*             HAMBÚRGUER            */
+/* HAMBÚRGUER */
 /* ================================== */
 
 /* Estilo para o botão que abre o menu mobile */
 .btn-hamburguer {
-    background-color: #e04e4e; /* Cor de destaque para o botão */
+    background-color: #007BFF; /* Cor de destaque AZUL para o botão */
     border: none;
     color: white;
     padding: 5px 10px;
@@ -862,8 +838,8 @@ footer .line-footer p a {
 }
 
 .btn-hamburguer:hover {
-    background-color: #c43b3b; /* Cor mais escura no hover */
-    box-shadow: 0px 0px 10px #e04e4e;
+    background-color: #0056b3; /* Cor AZUL mais escura no hover */
+    box-shadow: 0px 0px 10px #007BFF;
 }
 
 .btn-hamburguer i {
@@ -871,6 +847,7 @@ footer .line-footer p a {
 }
 
 /* Estilo para os botões do menu mobile (Offcanvas) */
+/* (Assumindo que o offcanvas é escuro por padrão) */
 .offcanvas-body .btn-outline-light {
     color: #f0f0f0;
     border-color: #444; /* Borda cinza suave */
@@ -878,14 +855,14 @@ footer .line-footer p a {
 }
 
 .offcanvas-body .btn-outline-light:hover {
-    background-color: #e04e4e; /* Fundo de destaque no hover */
-    border-color: #e04e4e;
+    background-color: #007BFF; /* Fundo de destaque AZUL no hover */
+    border-color: #007BFF;
     color: #fff;
 }
 
 /* Estilo para o botão "Agende uma Visita" no Offcanvas */
 .btn-success-custom {
-    background-color: #e04e4e;
+    background-color: #007BFF; /* Destaque AZUL */
     color: #fff;
     border: none;
     font-weight: 600;
@@ -895,8 +872,8 @@ footer .line-footer p a {
 }
 
 .btn-success-custom:hover {
-    background-color: #c43b3b;
-    box-shadow: 0px 0px 10px rgba(224, 78, 78, 0.5);
+    background-color: #0056b3; /* AZUL mais escuro no hover */
+    box-shadow: 0px 0px 10px rgba(0, 123, 255, 0.5);
 }
 
 /* Ajuste a classe de responsividade existente no seu CSS para garantir que o menu desktop suma */
